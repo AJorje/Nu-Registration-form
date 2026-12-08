@@ -1,18 +1,22 @@
 package com.gojo.nu_ordering_system;
 
 import android.os.Bundle;
-
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
-
 import android.widget.Button;
 import android.widget.TextView;
 import android.content.Intent;
+import java.util.ArrayList;
+import android.widget.Toast;
 
 public class DashboardActivity extends AppCompatActivity {
+
+    ArrayList<String> cartItemNames = new ArrayList<>();
+    ArrayList<Integer> cartItemPrices = new ArrayList<>();
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -29,6 +33,41 @@ public class DashboardActivity extends AppCompatActivity {
         }
 
         txtWelcome.setText("Welcome, " + username + "!");
+
+        findViewById(R.id.itemCheeseburger).setOnClickListener(v ->
+                addToCart("Cheeseburger", 85));
+
+        findViewById(R.id.itemChickenMeal).setOnClickListener(v ->
+                addToCart("Chicken Meal", 120));
+
+        findViewById(R.id.itemPizza).setOnClickListener(v ->
+                addToCart("Pizza", 95));
+
+        findViewById(R.id.itemFrenchFries).setOnClickListener(v ->
+                addToCart("French Fries", 55));
+
+        findViewById(R.id.itemIcedCola).setOnClickListener(v ->
+                addToCart("Iced Cola", 35));
+
+        findViewById(R.id.itemIcedTea).setOnClickListener(v ->
+                addToCart("Iced Tea", 30));
+
+        findViewById(R.id.itemOrangeJuice).setOnClickListener(v ->
+                addToCart("Orange Juice", 40));
+
+        findViewById(R.id.itemBottledWater).setOnClickListener(v ->
+                addToCart("Bottled Water", 20));
+
+        Button btnCart = findViewById(R.id.btnCart);
+
+        btnCart.setOnClickListener(v -> {
+            Intent intent = new Intent(DashboardActivity.this, OrderSummaryActivity.class);
+
+            intent.putStringArrayListExtra("cartItemNames", cartItemNames);
+            intent.putIntegerArrayListExtra("cartItemPrices", cartItemPrices);
+
+            startActivity(intent);
+        });
 
         Button btnShare = findViewById(R.id.btnShare);
 
@@ -50,4 +89,21 @@ public class DashboardActivity extends AppCompatActivity {
             return insets;
         });
     }
+
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+
+        cartItemNames.clear();
+        cartItemPrices.clear();
+    }
+    private void addToCart(String itemName, int itemPrice) {
+        cartItemNames.add(itemName);
+        cartItemPrices.add(itemPrice);
+
+        Toast.makeText(this,
+                itemName + " added to cart!",
+                Toast.LENGTH_SHORT).show();
+    }
+
 }
