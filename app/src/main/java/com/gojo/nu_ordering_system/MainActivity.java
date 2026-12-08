@@ -25,6 +25,7 @@ public class MainActivity extends AppCompatActivity {
         EditText edtPassword = findViewById(R.id.edtPassword);
 
         Button btnLogin = findViewById(R.id.btnLogin);
+        Button btnRegister = findViewById(R.id.btnRegister);
 
 
         btnLogin.setOnClickListener(v -> {
@@ -58,6 +59,13 @@ public class MainActivity extends AppCompatActivity {
             }
         });
 
+        btnRegister.setOnClickListener(v -> {
+            Intent intent = new Intent(
+                    MainActivity.this,
+                    RegistrationActivity.class);
+
+            startActivity(intent);
+        });
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
