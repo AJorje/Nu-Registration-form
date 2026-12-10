@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView
+<ScrollView xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/main"
     xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
@@ -13,21 +13,36 @@
         android:orientation="vertical"
         android:padding="24dp">
 
+        <ImageView
+            android:id="@+id/nuLogo2"
+            android:layout_width="match_parent"
+            android:layout_height="221dp"
+            android:layout_marginTop="4dp"
+            android:contentDescription="National University logo"
+            android:scaleType="fitCenter"
+            android:src="@drawable/nu_logo"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.503"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Student Registration"
-            android:textSize="26sp"
-            android:textStyle="bold"
-            android:textColor="#202020"
-            android:gravity="center"
             android:layout_marginTop="24dp"
-            android:layout_marginBottom="24dp" />
+            android:layout_marginBottom="24dp"
+            android:fontFamily="@font/alike_angular"
+            android:gravity="center"
+            android:text="Student Registration"
+            android:textColor="#202020"
+            android:textSize="26sp"
+            android:textStyle="bold" />
 
         <EditText
             android:id="@+id/edtFullName"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:fontFamily="@font/alike_angular"
             android:hint="Full Name"
             android:inputType="textPersonName"
             android:padding="14dp" />
@@ -36,55 +51,62 @@
             android:id="@+id/edtAddress"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:fontFamily="@font/alike_angular"
             android:hint="Address"
             android:inputType="textPostalAddress"
-            android:padding="14dp"
-            android:layout_marginTop="12dp" />
+            android:padding="14dp" />
 
         <EditText
             android:id="@+id/edtEmail"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:fontFamily="@font/alike_angular"
             android:hint="Email Address"
             android:inputType="textEmailAddress"
-            android:padding="14dp"
-            android:layout_marginTop="12dp" />
+            android:padding="14dp" />
 
         <EditText
             android:id="@+id/edtContact"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:fontFamily="@font/alike_angular"
             android:hint="Contact Number (09XXXXXXXXX)"
             android:inputType="phone"
-            android:padding="14dp"
-            android:layout_marginTop="12dp" />
+            android:padding="14dp" />
 
         <EditText
             android:id="@+id/edtRegPassword"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:fontFamily="@font/alike_angular"
             android:hint="Password"
             android:inputType="textPassword"
-            android:padding="14dp"
-            android:layout_marginTop="12dp" />
+            android:padding="14dp" />
 
         <EditText
             android:id="@+id/edtConfirmPassword"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:fontFamily="@font/alike_angular"
             android:hint="Confirm Password"
             android:inputType="textPassword"
-            android:padding="14dp"
-            android:layout_marginTop="12dp" />
+            android:padding="14dp" />
 
         <Button
             android:id="@+id/btnSubmitRegistration"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="REGISTER"
-            android:textSize="16sp"
+            android:layout_height="61dp"
             android:layout_marginTop="24dp"
-            android:layout_marginBottom="24dp" />
+            android:layout_marginBottom="24dp"
+            android:backgroundTint="#43748A"
+            android:fontFamily="@font/alike_angular"
+            android:text="REGISTER"
+            android:textSize="16sp" />
 
     </LinearLayout>
 
